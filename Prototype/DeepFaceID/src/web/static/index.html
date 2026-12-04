@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DeepFaceID</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <!-- Start Screen -->
+    <div id="start-screen" class="screen active">
+        <div class="card">
+            <div class="brand">
+                <span class="brand-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2L4 5v6c0 5.1 3.4 9.4 8 10.9 4.6-1.5 8-5.8 8-10.9V5l-8-3z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                        <path d="M9 12.5l2 2 4-4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+                <div>
+                    <h1>DeepFaceID</h1>
+                    <p class="subtitle">Face Liveness Verification</p>
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="session-name" class="field-label">Your name</label>
+                <input id="session-name" class="text-input" type="text" placeholder="Enter your name" autocomplete="name">
+                <p id="session-error" class="error hidden"></p>
+            </div>
+
+            <!-- KYC-style ID photo enrolment: locks identity match to this photo instead of the first webcam frame -->
+            <div class="id-photo-section">
+                <label for="id-photo-input" class="btn-secondary id-photo-label">Upload ID photo (optional)</label>
+                <input id="id-photo-input" type="file" accept="image/*" class="hidden">
+                <p id="id-photo-status" class="dim"></p>
+            </div>
+
+            <button id="start-btn" class="btn-primary">Continue</button>
+        </div>
+    </div>
+
+    <!-- Consent Screen -->
+    <div id="consent-screen" class="screen">
+        <div class="card card-wide">
+            <h2>Before we start</h2>
+            <ul class="consent-list">
+                <li>
+                    <span class="consent-icon" aria-hidden="true">&#x1F4CB;</span>
+                    <span>This is part of a final-year research study at KCT (Team 80) evaluating face-swap detection for Video-KYC.</span>
+                </li>
+                <li>
+                    <span class="consent-icon" aria-hidden="true">&#x1F512;</span>
+                    <span>Your webcam video and the computed liveness/identity scores will be saved <strong>locally on this computer</strong> for the study. Nothing is uploaded or shared outside the project.</span>
+                </li>
+                <li>
+                    <span class="consent-icon" aria-hidden="true">&#x23F1;</span>
+                    <span>You'll be asked to hold still, then follow a short sequence of on-screen prompts (e.g. turn your head, cover an eye). It takes under a minute.</span>
+                </li>
+                <li>
+                    <span class="consent-icon" aria-hidden="true">&#x270B;</span>
+                    <span>Participation is voluntary — you can stop at any time using the Reset button.</span>
+                </li>
+            </ul>
+            <p class="dim contact-line">Questions? Contact Team 80 or the project guide, Mr. C. Jeganathan.</p>
+            <label class="consent-checkbox">
+                <input type="checkbox" id="consent-checkbox">
+                <span>I have read the above and agree to take part.</span>
+            </label>
+            <div class="consent-actions">
+                <button id="consent-back-btn" class="btn-secondary">Back</button>
+                <button id="consent-continue-btn" class="btn-primary" disabled>I Agree &amp; Start Verification</button>
+            </div>
+            <p id="permission-error" class="error hidden"></p>
+        </div>
+    </div>
+
+    <!-- Main Screen -->
+    <div id="main-screen" class="screen">
+        <div class="video-container">
+            <video id="webcam" autoplay playsinline muted></video>
+            <canvas id="overlay"></canvas>
+            <div id="recording-indicator" aria-hidden="true">
+                <span class="recording-dot"></span>Recording
+            </div>
+        </div>
+        <div id="prompt-container">
+            <div class="prompt-card">
+                <div id="action-prompt" role="status" aria-live="assertive"></div>
+                <div id="progress-bar">
+                    <div id="progress-fill"></div>
+                </div>
+                <div id="status-text" aria-live="polite"></div>
+            </div>
+        </div>
+        <button id="reset-btn" class="btn-secondary">Reset</button>
+    </div>
+
+    <!-- Completion Screen -->
+    <div id="completion-screen" class="screen">
+        <div class="card">
+            <div id="final-status-icon" aria-hidden="true"></div>
+            <div id="final-status" role="status" aria-live="assertive"></div>
+            <p id="confidence-display" class="confidence-display"></p>
+            <button id="try-again-btn" class="btn-primary">Try Again</button>
+        </div>
+    </div>
+
+    <audio id="success-sound" src="/sounds/possitive_sound.wav" preload="auto"></audio>
+    <audio id="fail-sound" src="/sounds/negative_sound.wav" preload="auto"></audio>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
